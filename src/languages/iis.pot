@@ -26,6 +26,26 @@ msgstr ""
 msgid "Updated at"
 msgstr ""
 
+#: src/Byline.php
+msgid "Last updated location"
+msgstr ""
+
+#: src/Byline.php
+msgid "A custom location displays only the last updated date."
+msgstr ""
+
+#: src/Byline.php
+msgid "Default"
+msgstr ""
+
+#: src/Byline.php
+msgid "Above the H1 heading (when there is no Hero)"
+msgstr ""
+
+#: src/Byline.php
+msgid "Below the H1 heading"
+msgstr ""
+
 #: src/Byline.php:116
 msgid "Author"
 msgstr ""

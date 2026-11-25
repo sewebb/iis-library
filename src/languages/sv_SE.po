@@ -26,6 +26,26 @@ msgstr "Granskad av"
 msgid "Updated at"
 msgstr "Uppdaterad"
 
+#: src/Byline.php
+msgid "Last updated location"
+msgstr "Placering för senast uppdaterad"
+
+#: src/Byline.php
+msgid "A custom location displays only the last updated date."
+msgstr "En anpassad placering visar endast datumet för senaste uppdatering."
+
+#: src/Byline.php
+msgid "Default"
+msgstr "Standard"
+
+#: src/Byline.php
+msgid "Above the H1 heading (when there is no Hero)"
+msgstr "Ovanför H1-rubriken (när det inte finns någon Hero)"
+
+#: src/Byline.php
+msgid "Below the H1 heading"
+msgstr "Under H1-rubriken"
+
 #: src/Byline.php:116
 msgid "Author"
 msgstr "Skribent"
