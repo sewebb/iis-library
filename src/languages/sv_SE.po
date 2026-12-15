@@ -31,8 +31,8 @@ msgid "Last updated location"
 msgstr "Placering för senast uppdaterad"
 
 #: src/Byline.php
-msgid "A custom location displays only the last updated date."
-msgstr "En anpassad placering visar endast datumet för senaste uppdatering."
+msgid "Choose where to display the last updated date."
+msgstr "Välj var datumet för senaste uppdatering ska visas."
 
 #: src/Byline.php
 msgid "Default"

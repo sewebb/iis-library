@@ -31,7 +31,7 @@ msgid "Last updated location"
 msgstr ""
 
 #: src/Byline.php
-msgid "A custom location displays only the last updated date."
+msgid "Choose where to display the last updated date."
 msgstr ""
 
 #: src/Byline.php

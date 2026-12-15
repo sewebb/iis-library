@@ -96,7 +96,7 @@ class Byline {
 								'label'             => __( 'Last updated location', 'iis-library' ),
 								'name'              => 'updated_at_location',
 								'type'              => 'select',
-								'instructions'      => __( 'A custom location displays only the last updated date.', 'iis-library' ),
+								'instructions'      => __( 'Choose where to display the last updated date.', 'iis-library' ),
 								'required'          => 0,
 								'conditional_logic' => 0,
 								'wrapper'           => [
@@ -170,21 +170,15 @@ class Byline {
 		$author_id        = $the_post->post_author;
 		$author_name      = get_the_author_meta( 'display_name', $author_id );
 		$avatar           = get_avatar( $author_id, 64, 'https://static.internetstiftelsen.se/images/transparent-avatar.png', '', [ 'class' => imns( 'm-byline__portrait', false ) ] );
-		$updated_at       = ( in_array( 'updated_at', $options, true ) || self::UPDATED_AT_LOCATION_DEFAULT !== $updated_at_location ) ? get_post_meta( $post_id, 'updated_at', true ) : null;
+		$date_only        = [ 'updated_at' ] === $options;
+		$updated_at       = ( in_array( 'updated_at', $options, true ) && ( self::UPDATED_AT_LOCATION_DEFAULT === $updated_at_location || $date_only ) ) ? get_post_meta( $post_id, 'updated_at', true ) : null;
 		$reviewed_by      = ( in_array( 'reviewed_by', $options, true ) ) ? get_field( 'reviewed_by', $post_id ) : null;
 		$show_avatar      = in_array( 'avatar', $options, true );
 		$show_author_name = in_array( 'author_name', $options, true );
 		$show_author_link = in_array( 'author_link', $options, true );
 
-		if ( self::UPDATED_AT_LOCATION_DEFAULT !== $updated_at_location ) {
-			if ( ! $updated_at ) {
-				return '';
-			}
-
-			$options          = [ 'updated_at' ];
-			$show_avatar      = false;
-			$show_author_name = false;
-			$show_author_link = false;
+		if ( $date_only && ! $updated_at ) {
+			return '';
 		}
 
 		ob_start();
