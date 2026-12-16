@@ -118,7 +118,7 @@ class Submenu {
 
 		ob_start();
 		?>
-		<nav class="rs_skip <?php echo esc_attr( $wrapper_class ); ?>" id="pageSubmenu" aria-label="<?php esc_html_e( 'Submenu', 'iis-library' ); ?>">
+		<nav data-read-aloud-skip class="rs_skip <?php echo esc_attr( $wrapper_class ); ?>" id="pageSubmenu" aria-label="<?php esc_html_e( 'Submenu', 'iis-library' ); ?>">
 			<dl class="<?php imns( 'm-submenu' ); ?>" data-responsive="xs:article,lg:pageSubmenu">
 				<dt class="<?php imns( 'm-submenu__title' ); ?>">
 					<?php if ( $data->url ) : ?>
