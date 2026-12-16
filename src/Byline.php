@@ -8,6 +8,10 @@ use WP_Post;
  * Byline and review functionality
  */
 class Byline {
+	public const UPDATED_AT_LOCATION_DEFAULT = 'default';
+	public const UPDATED_AT_LOCATION_ABOVE_H1 = 'above_h1';
+	public const UPDATED_AT_LOCATION_BELOW_H1 = 'below_h1';
+
 	/**
 	 * Enable review functionality.
 	 *
@@ -87,6 +91,30 @@ class Byline {
 								'return_format'     => 'Y-m-d H:i:s',
 								'first_day'         => 1,
 							],
+							[
+								'key'               => 'field_6744a6d08cb29',
+								'label'             => __( 'Last updated location', 'iis-library' ),
+								'name'              => 'updated_at_location',
+								'type'              => 'select',
+								'instructions'      => __( 'Choose where to display the last updated date.', 'iis-library' ),
+								'required'          => 0,
+								'conditional_logic' => 0,
+								'wrapper'           => [
+									'width' => '',
+									'class' => '',
+									'id'    => '',
+								],
+								'choices'           => [
+									self::UPDATED_AT_LOCATION_DEFAULT  => __( 'Default', 'iis-library' ),
+									self::UPDATED_AT_LOCATION_ABOVE_H1 => __( 'Above the H1 heading (when there is no Hero)', 'iis-library' ),
+									self::UPDATED_AT_LOCATION_BELOW_H1 => __( 'Below the H1 heading', 'iis-library' ),
+								],
+								'default_value'     => self::UPDATED_AT_LOCATION_DEFAULT,
+								'allow_null'        => 0,
+								'multiple'          => 0,
+								'ui'                => 0,
+								'return_format'     => 'value',
+							],
 						],
 						'location'              => $location,
 						'menu_order'            => 0,
@@ -104,12 +132,31 @@ class Byline {
 	}
 
 	/**
+	 * Get the configured location for the manually set last updated date.
+	 *
+	 * Themes can use this value to render the Byline in the appropriate H1 slot.
+	 *
+	 * @param int|null $post_id Post ID. Defaults to the current post.
+	 * @return string
+	 */
+	public static function getUpdatedAtLocation( ?int $post_id = null ): string {
+		$post_id = $post_id ?: get_the_ID();
+		$location = get_post_meta( $post_id, 'updated_at_location', true );
+
+		if ( ! in_array( $location, [ self::UPDATED_AT_LOCATION_ABOVE_H1, self::UPDATED_AT_LOCATION_BELOW_H1 ], true ) ) {
+			return self::UPDATED_AT_LOCATION_DEFAULT;
+		}
+
+		return $location;
+	}
+
+	/**
 	 * Render byline
 	 *
 	 * @param string[] $options
 	 * @return string
 	 */
-	public static function render( $options = [ 'date', 'reviewed_by', 'updated_at', 'avatar', 'author_name', 'author_link' ], int $post_id = null ): string {
+	public static function render( $options = [ 'date', 'reviewed_by', 'updated_at', 'avatar', 'author_name', 'author_link' ], ?int $post_id = null ): string {
 		if ( ! $post_id ) {
 			global $post;
 
@@ -119,14 +166,20 @@ class Byline {
 			$the_post = get_post( $post_id );
 		}
 
+		$updated_at_location = self::getUpdatedAtLocation( $post_id );
 		$author_id        = $the_post->post_author;
 		$author_name      = get_the_author_meta( 'display_name', $author_id );
 		$avatar           = get_avatar( $author_id, 64, 'https://static.internetstiftelsen.se/images/transparent-avatar.png', '', [ 'class' => imns( 'm-byline__portrait', false ) ] );
-		$updated_at       = ( in_array( 'updated_at', $options, true ) ) ? get_post_meta( $post_id, 'updated_at', true ) : null;
+		$date_only        = [ 'updated_at' ] === $options;
+		$updated_at       = ( in_array( 'updated_at', $options, true ) && ( self::UPDATED_AT_LOCATION_DEFAULT === $updated_at_location || $date_only ) ) ? get_post_meta( $post_id, 'updated_at', true ) : null;
 		$reviewed_by      = ( in_array( 'reviewed_by', $options, true ) ) ? get_field( 'reviewed_by', $post_id ) : null;
-		$show_avatar      = in_array( 'avatar', $options );
-		$show_author_name = in_array( 'author_name', $options );
-		$show_author_link = in_array( 'author_link', $options );
+		$show_avatar      = in_array( 'avatar', $options, true );
+		$show_author_name = in_array( 'author_name', $options, true );
+		$show_author_link = in_array( 'author_link', $options, true );
+
+		if ( $date_only && ! $updated_at ) {
+			return '';
+		}
 
 		ob_start();
 		?>
